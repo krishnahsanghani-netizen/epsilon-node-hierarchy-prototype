@@ -1,4 +1,4 @@
-.PHONY: test run bench api
+.PHONY: test run bench api docker-build
 
 test:
 	PYTHONPATH=src python3 -m unittest discover -s tests -q
@@ -11,3 +11,6 @@ bench:
 
 api:
 	PYTHONPATH=src python3 -m node_hierarchy.serve
+
+docker-build:
+	docker build -t node-hierarchy-prototype .

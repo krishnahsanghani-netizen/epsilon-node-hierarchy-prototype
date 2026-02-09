@@ -70,6 +70,12 @@ curl -s http://localhost:8000/analyze \
   -d '{"title":"Demo","text":"Signal transduction causes second messenger release."}'
 ```
 
+Docker option:
+```bash
+docker build -t node-hierarchy-prototype .
+docker run --rm -p 8000:8000 node-hierarchy-prototype
+```
+
 ## Core Assumptions
 - Input is plain text with enough repeated domain terms.
 - Sentence-level co-occurrence is a useful weak signal for relation strength.
@@ -91,6 +97,7 @@ MIT License. See `LICENSE`.
 
 ## Project Docs
 - `docs/architecture.md` for algorithm design.
+- `docs/deployment.md` for Docker/API deployment.
 - `CONTRIBUTING.md` for contribution workflow.
 - `ROADMAP.md` for next milestones.
 - `CHANGELOG.md` for release history.
