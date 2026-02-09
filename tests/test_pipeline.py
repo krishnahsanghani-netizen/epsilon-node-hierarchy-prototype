@@ -2,6 +2,7 @@ import unittest
 from pathlib import Path
 
 from node_hierarchy.pipeline import run_pipeline
+from node_hierarchy.report import write_markdown_report
 from node_hierarchy.visualize import render_html
 
 
@@ -61,6 +62,23 @@ class PipelineTests(unittest.TestCase):
         render_html(bundle, out)
         self.assertTrue(out.exists())
         self.assertIn("Viz", out.read_text(encoding="utf-8"))
+
+    def test_report_writes_markdown(self) -> None:
+        text = "A is concept. A causes B. B causes C."
+        result = run_pipeline(text, title="Report")
+        bundle = {
+            "title": result.title,
+            "nodes": [n.__dict__ for n in result.nodes],
+            "edges": [e.__dict__ for e in result.edges],
+            "hierarchy": result.hierarchy,
+            "metrics": result.metrics,
+        }
+        out = Path("outputs/test_report.md")
+        out.parent.mkdir(parents=True, exist_ok=True)
+        write_markdown_report(bundle, out)
+        content = out.read_text(encoding="utf-8")
+        self.assertIn("# Report Report", content)
+        self.assertIn("## Metrics", content)
 
 
 if __name__ == "__main__":

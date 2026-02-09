@@ -7,6 +7,7 @@ from pathlib import Path
 from .export import write_outputs
 from .ingest import IngestError, ingest
 from .pipeline import run_pipeline
+from .report import write_markdown_report
 from .visualize import render_html
 
 
@@ -22,6 +23,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--out", default="outputs", help="Output directory")
     parser.add_argument("--title", default="Concept Graph Prototype", help="Project title")
     parser.add_argument("--html", default="graph.html", help="Visualizer file name in output dir (use 'none' to skip)")
+    parser.add_argument("--report", default="report.md", help="Markdown report file name in output dir (use 'none' to skip)")
     return parser.parse_args()
 
 
@@ -37,6 +39,8 @@ def main() -> None:
     graph_bundle = json.loads(graph_path.read_text(encoding="utf-8"))
     if args.html.lower() != "none":
         render_html(graph_bundle, Path(args.out) / args.html)
+    if args.report.lower() != "none":
+        write_markdown_report(graph_bundle, Path(args.out) / args.report)
     print(f"Generated {len(result.nodes)} nodes, {len(result.edges)} edges")
     print(
         "Quality:"

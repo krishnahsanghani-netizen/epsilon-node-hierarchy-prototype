@@ -23,6 +23,7 @@ dist/
 # Outputs
 outputs/*.json
 outputs/*.html
+outputs/*.md
 outputs/*.txt
 
 # Secrets

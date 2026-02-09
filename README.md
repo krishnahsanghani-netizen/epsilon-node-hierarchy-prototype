@@ -24,6 +24,7 @@ pip install -e .
 node-hierarchy --input examples/sample_input.txt --source-type text --out outputs --title "Cell Signaling"
 ```
 Use `--html none` to skip visualizer generation.
+Use `--report none` to skip markdown report generation.
 Install adapter extras when needed: `pip install -e .[ingest]`
 
 Optional adapters:
@@ -36,6 +37,7 @@ Expected artifacts:
 - `outputs/hierarchy.json`
 - `outputs/graph.json`
 - `outputs/graph.html`
+- `outputs/report.md`
 
 ## Benchmark Harness
 Run deterministic benchmark checks against fixed examples:
@@ -72,3 +74,9 @@ make bench
 
 ## License
 MIT License. See `LICENSE`.
+
+## Project Docs
+- `docs/architecture.md` for algorithm design.
+- `CONTRIBUTING.md` for contribution workflow.
+- `ROADMAP.md` for next milestones.
+- `CHANGELOG.md` for release history.

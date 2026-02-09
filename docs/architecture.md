@@ -36,6 +36,7 @@ Convert study content into a deterministic concept graph, then derive a primary 
 - `hierarchy.json`: tree root + cross references.
 - `graph.json`: combined artifact for downstream tools, includes quality metrics.
 - `graph.html`: interactive local visualization generated from `graph.json`.
+- `report.md`: markdown summary of metrics, top nodes, and top edges.
 
 ## Benchmarking
 - `tools/run_benchmarks.py` runs fixed corpus cases.
