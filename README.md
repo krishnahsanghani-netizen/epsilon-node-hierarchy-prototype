@@ -47,6 +47,13 @@ Files:
 - `benchmarks/expected_metrics.json`: baseline quality metrics.
 - `benchmarks/latest_metrics.json`: most recent run.
 
+## Local Commands
+```bash
+make test
+make run
+make bench
+```
+
 ## Core Assumptions
 - Input is plain text with enough repeated domain terms.
 - Sentence-level co-occurrence is a useful weak signal for relation strength.
