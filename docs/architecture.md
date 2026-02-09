@@ -37,6 +37,7 @@ Convert study content into a deterministic concept graph, then derive a primary 
 - `graph.json`: combined artifact for downstream tools, includes quality metrics.
 - `graph.html`: interactive local visualization generated from `graph.json`.
 - `report.md`: markdown summary of metrics, top nodes, and top edges.
+- Optional schema validation checks export consistency (`--validate`).
 
 ## Benchmarking
 - `tools/run_benchmarks.py` runs fixed corpus cases.

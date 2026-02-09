@@ -25,6 +25,7 @@ node-hierarchy --input examples/sample_input.txt --source-type text --out output
 ```
 Use `--html none` to skip visualizer generation.
 Use `--report none` to skip markdown report generation.
+Use `--validate` to run export schema checks.
 Install adapter extras when needed: `pip install -e .[ingest]`
 
 Optional adapters:

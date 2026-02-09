@@ -8,6 +8,7 @@ from .export import write_outputs
 from .ingest import IngestError, ingest
 from .pipeline import run_pipeline
 from .report import write_markdown_report
+from .schema import validate_graph_bundle
 from .visualize import render_html
 
 
@@ -24,6 +25,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--title", default="Concept Graph Prototype", help="Project title")
     parser.add_argument("--html", default="graph.html", help="Visualizer file name in output dir (use 'none' to skip)")
     parser.add_argument("--report", default="report.md", help="Markdown report file name in output dir (use 'none' to skip)")
+    parser.add_argument("--validate", action="store_true", help="Validate graph.json after generation")
     return parser.parse_args()
 
 
@@ -41,6 +43,13 @@ def main() -> None:
         render_html(graph_bundle, Path(args.out) / args.html)
     if args.report.lower() != "none":
         write_markdown_report(graph_bundle, Path(args.out) / args.report)
+    if args.validate:
+        validation_errors = validate_graph_bundle(graph_bundle)
+        if validation_errors:
+            for err in validation_errors:
+                print(f"Validation error: {err}")
+            raise SystemExit(2)
+        print("Validation: OK")
     print(f"Generated {len(result.nodes)} nodes, {len(result.edges)} edges")
     print(
         "Quality:"
