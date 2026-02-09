@@ -1,0 +1,7 @@
+Metabolism is the network of chemical reactions that sustain life. Catabolism refers to pathways that break molecules and release energy. Anabolism is the set of pathways that build molecules and consume energy.
+
+Glycolysis is a pathway that converts glucose into pyruvate. Glycolysis causes ATP production and generates NADH. Pyruvate oxidation leads to acetyl-CoA formation before the citric acid cycle.
+
+The citric acid cycle is a mechanism that oxidizes acetyl-CoA and produces reduced electron carriers. Oxidative phosphorylation is a process that requires oxygen and uses electron transport to drive ATP synthase. ATP synthase is a protein complex that produces ATP from ADP and phosphate.
+
+Feedback inhibition is a regulatory mechanism used in metabolism. High ATP levels inhibit phosphofructokinase, whereas high AMP levels activate phosphofructokinase.

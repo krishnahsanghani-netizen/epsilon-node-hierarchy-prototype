@@ -1,0 +1,7 @@
+Cell signaling is the process cells use to detect and respond to molecular cues. Signal transduction refers to the cascade that converts extracellular input into intracellular action. A receptor is a protein that binds a ligand and initiates signaling.
+
+G protein-coupled receptor signaling causes second messenger production and leads to amplified downstream effects. cAMP is a second messenger that activates protein kinase A. Protein kinase A phosphorylates target proteins and results in gene expression changes.
+
+Negative feedback requires phosphatases to reverse phosphorylation. This feedback mechanism contrasts with positive feedback loops that reinforce activation. MAPK pathway is similar to other kinase cascades but differs in activation sequence.
+
+Michaelis-Menten equation is a formula used in enzyme kinetics. The equation V = (Vmax[S])/(Km + [S]) is applied in estimating catalytic behavior. Km is the substrate concentration at half-maximal velocity.

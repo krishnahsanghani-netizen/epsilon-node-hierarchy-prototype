@@ -1,0 +1,18 @@
+{
+  "metabolism": {
+    "nodeCount": 11,
+    "edgeCount": 7,
+    "density": 0.6364,
+    "maxDepth": 3,
+    "rootChildren": 3,
+    "crossReferenceCount": 3
+  },
+  "probability": {
+    "nodeCount": 9,
+    "edgeCount": 2,
+    "density": 0.2222,
+    "maxDepth": 3,
+    "rootChildren": 1,
+    "crossReferenceCount": 0
+  }
+}

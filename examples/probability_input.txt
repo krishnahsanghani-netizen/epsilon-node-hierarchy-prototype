@@ -1,0 +1,7 @@
+Probability theory is a framework for quantifying uncertainty. A random variable is a variable that maps outcomes to numerical values. Expected value is the weighted average of possible outcomes.
+
+Variance is a measure of dispersion that depends on squared deviations. Standard deviation is the square root of variance and is similar to scale-based spread. Covariance measures joint variability, whereas correlation normalizes covariance.
+
+Bayes theorem is a rule that updates beliefs using evidence. Posterior probability depends on prior probability and likelihood. Likelihood ratio causes stronger updates when evidence is discriminative.
+
+Monte Carlo simulation is a method used in FP&A planning and scenario analysis. Simulation requires sampling from probability distributions and leads to a distribution of outcomes.
