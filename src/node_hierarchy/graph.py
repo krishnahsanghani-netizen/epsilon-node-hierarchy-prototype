@@ -9,6 +9,8 @@ from .types import Edge, Node, NodeType, RelationshipType
 
 RELATION_PATTERNS: list[tuple[RelationshipType, re.Pattern[str], float]] = [
     ("causes", re.compile(r"\bcauses?\b|\bleads? to\b|\bresults? in\b", re.I), 0.95),
+    ("causes", re.compile(r"\bactivates?\b|\bstimulates?\b|\bdrives?\b", re.I), 0.9),
+    ("contrasts_with", re.compile(r"\binhibits?\b|\bsuppresses?\b", re.I), 0.88),
     ("prerequisite", re.compile(r"\brequires?\b|\bdepends? on\b|\bneeds?\b", re.I), 0.9),
     ("builds_on", re.compile(r"\bbuilds? on\b|\bbased on\b", re.I), 0.82),
     ("contrasts_with", re.compile(r"\bcontrast\b|\bwhereas\b|\bunlike\b", re.I), 0.84),

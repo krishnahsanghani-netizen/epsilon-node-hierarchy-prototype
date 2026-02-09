@@ -27,6 +27,7 @@ Convert study content into a deterministic concept graph, then derive a primary 
 4. Hierarchy Construction
 - Select root by weighted centrality.
 - Assign each node one primary parent using parent-fit scoring (edge strength + type compatibility + depth control) with cycle checks.
+- Enforce a minimum root-anchor count for readability in exported mind maps.
 - Preserve non-primary links as cross references.
 
 ## Exports

@@ -42,7 +42,13 @@ def _parent_fit_score(parent: Node, child: Node, edge: Edge | None, parent_depth
     return base + compat_bonus + confidence_bonus - depth_penalty - leaf_penalty
 
 
-def build_hierarchy(title: str, nodes: list[Node], edges: list[Edge], max_depth: int = 5) -> dict:
+def build_hierarchy(
+    title: str,
+    nodes: list[Node],
+    edges: list[Edge],
+    max_depth: int = 5,
+    min_root_children: int = 3,
+) -> dict:
     if not nodes:
         return {
             "title": title,
@@ -113,6 +119,31 @@ def build_hierarchy(title: str, nodes: list[Node], edges: list[Edge], max_depth:
 
     for parent_id in children_by_parent:
         children_by_parent[parent_id].sort(key=lambda nid: centrality[nid], reverse=True)
+
+    # Quality guard: keep enough top-level anchors for readability.
+    root_children = children_by_parent.get(root.id, [])
+    if len(root_children) < min_root_children and len(nodes) > 4:
+        needed = min_root_children - len(root_children)
+        movable = [
+            n.id
+            for n in sorted(nodes, key=lambda n: centrality[n.id], reverse=True)
+            if n.id != root.id and parents.get(n.id) not in (None, root.id)
+        ]
+        moved = 0
+        for node_id in movable:
+            old_parent = parents.get(node_id)
+            if old_parent is None:
+                continue
+            if node_id in children_by_parent.get(old_parent, []):
+                children_by_parent[old_parent].remove(node_id)
+            parents[node_id] = root.id
+            children_by_parent[root.id].append(node_id)
+            depths[node_id] = 1
+            moved += 1
+            if moved >= needed:
+                break
+
+        children_by_parent[root.id].sort(key=lambda nid: centrality[nid], reverse=True)
 
     def to_tree(node_id: str) -> HierarchyNode:
         return HierarchyNode(

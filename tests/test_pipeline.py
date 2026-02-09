@@ -35,6 +35,16 @@ class PipelineTests(unittest.TestCase):
         quality = result.hierarchy.get("quality", {})
         self.assertIn("maxDepth", quality)
         self.assertIn("rootChildren", quality)
+        self.assertGreaterEqual(quality.get("rootChildren", 0), 1)
+
+    def test_root_children_quality_floor(self) -> None:
+        text = (
+            "Metabolism is a network. Catabolism causes energy release. "
+            "Anabolism requires ATP. Glycolysis leads to pyruvate. "
+            "Citric acid cycle is a process. Oxidative phosphorylation drives ATP synthesis."
+        )
+        result = run_pipeline(text, title="RootFloor")
+        self.assertGreaterEqual(result.metrics.get("rootChildren", 0), 3)
 
     def test_visualizer_writes_html(self) -> None:
         text = "A is a concept. A causes B. B leads to C."
