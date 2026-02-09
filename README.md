@@ -56,6 +56,20 @@ make run
 make bench
 ```
 
+## API Mode
+Run as a local HTTP service:
+```bash
+pip install -e .[api]
+node-hierarchy-api
+```
+
+Example request:
+```bash
+curl -s http://localhost:8000/analyze \
+  -H "content-type: application/json" \
+  -d '{"title":"Demo","text":"Signal transduction causes second messenger release."}'
+```
+
 ## Core Assumptions
 - Input is plain text with enough repeated domain terms.
 - Sentence-level co-occurrence is a useful weak signal for relation strength.

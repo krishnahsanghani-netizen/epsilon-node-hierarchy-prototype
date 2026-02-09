@@ -42,3 +42,7 @@ Convert study content into a deterministic concept graph, then derive a primary 
 - `tools/run_benchmarks.py` runs fixed corpus cases.
 - `benchmarks/expected_metrics.json` provides regression baseline.
 - Benchmark checks fail on major regressions in node count or hierarchy depth.
+
+## Service Wrapper
+- Optional FastAPI wrapper exposes `/analyze` and `/health`.
+- Service is local-first and stateless; it does not persist user content by default.

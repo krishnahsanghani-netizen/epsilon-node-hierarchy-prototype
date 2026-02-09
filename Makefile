@@ -1,4 +1,4 @@
-.PHONY: test run bench
+.PHONY: test run bench api
 
 test:
 	PYTHONPATH=src python3 -m unittest discover -s tests -q
@@ -8,3 +8,6 @@ run:
 
 bench:
 	PYTHONPATH=src python3 tools/run_benchmarks.py
+
+api:
+	PYTHONPATH=src python3 -m node_hierarchy.serve

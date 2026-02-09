@@ -25,9 +25,14 @@ where = ["src"]
 
 [project.scripts]
 node-hierarchy = "node_hierarchy.cli:main"
+node-hierarchy-api = "node_hierarchy.serve:main"
 
 [project.optional-dependencies]
 ingest = [
   "pypdf>=4.0.0",
   "youtube-transcript-api>=0.6.2",
+]
+api = [
+  "fastapi>=0.115.0",
+  "uvicorn>=0.30.0",
 ]
